@@ -284,6 +284,33 @@
         document.getElementById('nombre')?.focus({ preventScroll: true });
       });
     });
+
+    // Lightbox accesible para ampliar capturas en pantalla completa
+    const lightbox = document.getElementById('shot-lightbox');
+    const lbImg = document.getElementById('shot-lightbox-img');
+    const lbCaption = document.getElementById('shot-lightbox-caption');
+    const lbClose = document.getElementById('shot-lightbox-close');
+    if (lightbox && lbImg && typeof lightbox.showModal === 'function') {
+      const openLightbox = (src, alt) => {
+        if (!src) return;
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        if (lbCaption) lbCaption.textContent = alt || 'Muestra real';
+        lightbox.showModal();
+      };
+      document.getElementById('craft-zoom-trigger')?.addEventListener('click', () => {
+        openLightbox(previewImg?.getAttribute('src'), previewImg?.alt);
+      });
+      stage.querySelectorAll('.shot-zoom-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt);
+        });
+      });
+      lbClose?.addEventListener('click', () => lightbox.close());
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) lightbox.close();
+      });
+    }
   }
 
   function initQuoteForm() {
