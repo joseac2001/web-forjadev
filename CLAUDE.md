@@ -15,6 +15,14 @@ Static one-page marketing/landing site for ForjaDev (forjadev.cl), a Chilean cus
 
 No build/install step. Open `index.html` directly in a browser, or serve the directory with any static file server (e.g. `python -m http.server` or the VS Code Live Server extension) to test `fetch`-based form submission correctly (some browsers restrict `fetch` from `file://`).
 
+## Publicación en producción
+
+`forjadev.cl` se sirve con Nginx desde `oracle-vm` (`144.22.63.18`, `/var/www/forjadev`), no desde Vercel. Tras hacer `git push origin main` (con la cuenta `joseac2001`), publicar ejecutando:
+
+```bash
+ssh oracle-vm "/home/ubuntu/bin/deploy-forjadev.sh"
+```
+
 ## Architecture notes
 
 - **Design tokens live in `:root` in `styles.css`** (lines ~9-36): colors (`--bg`, `--accent`, etc.), fonts (Space Grotesk for body, JetBrains Mono for `.mono` code-styled text), spacing/radius, and transition easing. Change the palette or type scale here rather than hunting for hardcoded values.

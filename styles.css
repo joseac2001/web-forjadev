@@ -829,21 +829,8 @@ img {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: var(--bg);
+  background-color: #0D0C0B;
   border-bottom: 1px solid var(--rule);
-}
-
-.craft-preview-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(10, 9, 8, 0.78) 0%,
-    rgba(10, 9, 8, 0.12) 48%,
-    rgba(10, 9, 8, 0.18) 100%
-  );
 }
 
 .craft-preview-media img {
@@ -851,29 +838,18 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: scale(1.02);
-  transition:
-    opacity 0.28s var(--ease-out),
-    transform 0.65s var(--ease-out);
+  transition: opacity 0.24s var(--ease-out);
 }
 
 .craft-preview-media img.is-swapping {
-  opacity: 0.25;
-  transform: scale(1.06);
+  opacity: 0.2;
 }
 
-.craft-watermark {
-  position: absolute;
-  right: 22px;
-  bottom: 12px;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
-  line-height: 1;
-  letter-spacing: 0.08em;
-  color: rgba(239, 236, 230, 0.24);
-  pointer-events: none;
+.craft-index-tag {
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .craft-spec {
