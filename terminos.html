@@ -4,31 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Términos de servicio de ForjaDev — condiciones generales para el mockup gratuito, el desarrollo a medida y los servicios mensuales.">
+  <meta name="theme-color" content="#0A0908">
   <title>Términos de servicio — ForjaDev</title>
   <link rel="icon" type="image/png" href="logo_forjadev.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <nav id="navbar" class="scrolled">
-    <div class="nav-inner container">
-      <a href="index.html" class="nav-logo">
-        <img src="logo_forjadev.jpg" alt="ForjaDev">
-        <span class="nav-logo-text mono">forjadev<span class="accent">.cl</span></span>
-      </a>
+  <header id="site-header">
+    <nav id="navbar" class="scrolled" aria-label="Principal">
+      <div class="container nav-inner">
+        <a href="index.html" class="nav-brand" aria-label="ForjaDev, volver al inicio">
+          <img class="brand-seal" src="logo_forjadev.jpg" alt="" width="32" height="32">
+          <span class="brand-name">ForjaDev</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link" href="index.html#oficio">Oficio</a></li>
+          <li><a class="nav-link" href="index.html#proceso">Proceso</a></li>
+          <li><a class="nav-link" href="index.html#inversion">Inversión</a></li>
+          <li><a class="nav-link" href="index.html#cotizar">Contacto</a></li>
+        </ul>
+        <a href="index.html#cotizar" class="btn btn-primary btn-sm nav-cta">Cotizar</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menú móvil: va fuera del header para que el overlay fijo no quede
+       atrapado en el contexto de apilamiento de la barra -->
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación" hidden>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <a href="index.html" class="nav-brand" aria-label="ForjaDev, volver al inicio">
+          <img class="brand-seal" src="logo_forjadev.jpg" alt="" width="32" height="32">
+          <span class="brand-name">ForjaDev</span>
+        </a>
+        <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a class="mobile-nav-link" href="index.html#oficio">Oficio</a></li>
+        <li><a class="mobile-nav-link" href="index.html#proceso">Proceso</a></li>
+        <li><a class="mobile-nav-link" href="index.html#inversion">Inversión</a></li>
+        <li><a class="mobile-nav-link" href="index.html#faq">Preguntas</a></li>
+        <li><a class="mobile-nav-link" href="index.html#cotizar">Contacto</a></li>
+      </ul>
+      <a href="index.html#cotizar" class="btn btn-primary mobile-nav-cta">Pedir prototipo gratis</a>
     </div>
-  </nav>
+  </div>
 
   <main id="main-content" class="legal-page">
     <div class="container legal-container">
       <a href="index.html" class="legal-back">← Volver al inicio</a>
-      <span class="section-tag mono">// legal</span>
-      <h1>Términos de servicio</h1>
+      <h1 class="legal-title">Términos de servicio</h1>
       <span class="legal-updated mono">Última actualización: 4 de julio de 2026</span>
 
       <section>
@@ -69,45 +106,32 @@
   </main>
 
   <footer id="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo_forjadev.jpg" alt="ForjaDev" class="footer-logo">
-        <p class="footer-tagline mono">// Tecnología templada para tu negocio</p>
-        <p class="footer-copy">© 2026 ForjaDev. Todos los derechos reservados.</p>
-      </div>
-      <div class="footer-col">
-        <h4 class="mono">// navegación</h4>
-        <a href="index.html#servicios">Servicios</a>
-        <a href="index.html#proceso">Cómo funciona</a>
-        <a href="index.html#precios">Precios</a>
-        <a href="index.html#cotizar">Cotizar proyecto</a>
-      </div>
-      <div class="footer-col">
-        <h4 class="mono">// contacto</h4>
+    <div class="container colophon-top">
+      <a href="index.html" class="colophon-brand" aria-label="ForjaDev, volver al inicio">
+        <img class="contact-seal" src="logo_forjadev.jpg" alt="" width="56" height="56" loading="lazy">
+        <span class="brand-name">ForjaDev</span>
+      </a>
+      <nav class="colophon-nav" aria-label="Navegación del pie">
+        <a href="index.html#oficio">Oficio</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="index.html#inversion">Inversión</a>
+        <a href="index.html#faq">Preguntas</a>
+        <a href="index.html#cotizar">Contacto</a>
+      </nav>
+      <div class="colophon-contact">
         <a href="mailto:hola@forjadev.cl">hola@forjadev.cl</a>
-        <a href="https://forjadev.cl">forjadev.cl</a>
-        <div class="social-links">
-          <a href="https://www.instagram.com/forjadev.cl/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-            </svg>
-            @forjadev.cl
-          </a>
-        </div>
+        <a href="https://www.instagram.com/forjadev.cl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ForjaDev, @forjadev.cl (se abre en una pestaña nueva)">@forjadev.cl</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span class="mono">Forjado con código en Chile 🇨🇱</span>
-        <div class="footer-legal">
-          <a href="privacidad.html">Política de privacidad</a>
-          <a href="terminos.html">Términos de servicio</a>
-        </div>
-      </div>
+    <div class="container colophon-base">
+      <p class="colophon-copy mono">© <span id="footer-year">2026</span> ForjaDev · Forjado en Chile</p>
+      <nav class="colophon-legal" aria-label="Legal">
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html" aria-current="page">Términos</a>
+      </nav>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>

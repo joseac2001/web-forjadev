@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ForjaDev — Aplicaciones web a medida para tu negocio. Dashboards, inventario, portales de clientes y más. Tecnología templada para tu negocio.">
-  <meta property="og:title" content="ForjaDev — Tecnología templada para tu negocio">
-  <meta property="og:description" content="Aplicaciones web personalizadas que se adaptan a tu negocio, no al revés. Prototipo navegable gratis en menos de 7 días.">
-  <meta property="og:image" content="logo_forjadev.jpg">
-  <title>ForjaDev — Tecnología templada para tu negocio</title>
+  <meta name="description" content="ForjaDev — Software a medida para independientes y negocios pequeños en Chile. Inventario, cotizaciones, portales de clientes y reportes para dejar atrás las planillas. Prototipo navegable gratis en 7 días o menos.">
+  <meta name="theme-color" content="#0A0908">
+  <meta property="og:title" content="ForjaDev — Software forjado a la medida de tu negocio">
+  <meta property="og:description" content="Para independientes y negocios pequeños que quieren dejar atrás las planillas y los procesos manuales. Prototipo navegable gratis en 7 días o menos.">
+  <meta property="og:image" content="https://forjadev.cl/assets/hero-forge.jpg">
+  <title>ForjaDev — Software forjado a la medida de tu negocio</title>
   <link rel="icon" type="image/png" href="logo_forjadev.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,370 +20,416 @@
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <!-- ============================================================
-       NAVBAR
+       HEADER
   ============================================================ -->
-  <nav id="navbar">
-    <div class="nav-inner container">
-      <a href="#" class="nav-logo">
-        <img src="logo_forjadev.jpg" alt="ForjaDev">
-        <span class="nav-logo-text mono">forjadev<span class="accent">.cl</span></span>
-      </a>
-      <div class="nav-links" id="nav-links">
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#precios">Precios</a>
-        <a href="#cotizar" class="btn btn-primary btn-sm">Cotizar →</a>
+  <header id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <nav id="navbar" aria-label="Principal">
+      <div class="container nav-inner">
+        <a href="#hero" class="nav-brand" aria-label="ForjaDev, ir al inicio">
+          <img class="brand-seal" src="logo_forjadev.jpg" alt="" width="32" height="32">
+          <span class="brand-name">ForjaDev</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link" href="#oficio">Oficio</a></li>
+          <li><a class="nav-link" href="#proceso">Proceso</a></li>
+          <li><a class="nav-link" href="#inversion">Inversión</a></li>
+          <li><a class="nav-link" href="#cotizar">Contacto</a></li>
+        </ul>
+        <a href="#cotizar" class="btn btn-primary btn-sm nav-cta">Cotizar</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+    </nav>
+  </header>
+
+  <!-- Menú móvil: va fuera del header para que el overlay fijo no quede
+       atrapado en el contexto de apilamiento de la barra -->
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación" hidden>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <a href="#hero" class="nav-brand" aria-label="ForjaDev, ir al inicio">
+          <img class="brand-seal" src="logo_forjadev.jpg" alt="" width="32" height="32">
+          <span class="brand-name">ForjaDev</span>
+        </a>
+        <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a class="mobile-nav-link" href="#oficio">Oficio</a></li>
+        <li><a class="mobile-nav-link" href="#proceso">Proceso</a></li>
+        <li><a class="mobile-nav-link" href="#inversion">Inversión</a></li>
+        <li><a class="mobile-nav-link" href="#faq">Preguntas</a></li>
+        <li><a class="mobile-nav-link" href="#cotizar">Contacto</a></li>
+      </ul>
+      <a href="#cotizar" class="btn btn-primary mobile-nav-cta">Pedir prototipo gratis</a>
     </div>
-  </nav>
+  </div>
 
   <main id="main-content">
+    <div id="nav-sentinel" aria-hidden="true"></div>
 
     <!-- ============================================================
          HERO
     ============================================================ -->
-    <section id="hero">
-      <div class="hero-grid-bg"></div>
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video id="hero-video" class="hero-photo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-forge.jpg" width="1440" height="810">
+          <source src="assets/hero-forge.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="container hero-inner">
         <div class="hero-content">
-          <span class="badge mono fade-up">// forjadev.cl</span>
-          <h1 class="fade-up delay-100">
-            Forjamos soluciones<br>
-            <span class="accent">digitales</span> a medida
+          <h1 id="hero-title" class="hero-title reveal">
+            Software <span class="forge-accent">forjado</span><br>a la medida de tu negocio
           </h1>
-          <p class="hero-tagline mono fade-up delay-200">Tecnología templada para tu negocio</p>
-          <p class="hero-body fade-up delay-300">
-            ¿Tu empresa sigue usando Excel o WhatsApp para administrar cosas que debería manejar un sistema?
-            Construimos aplicaciones web personalizadas que se adaptan a tu negocio&nbsp;— no al revés.
+          <p class="hero-lead reveal delay-1">
+            Para independientes y negocios pequeños que quieren dejar atrás las planillas y los procesos manuales. Antes de invertir un peso, ves tu prototipo funcionando en 7&nbsp;días o menos.
           </p>
-          <div class="hero-actions fade-up delay-400">
-            <a href="#cotizar" class="btn btn-primary">Solicitar cotización</a>
-            <a href="#servicios" class="btn btn-ghost">Ver servicios ↓</a>
+          <div class="hero-actions reveal delay-2">
+            <a href="#cotizar" class="btn btn-primary btn-lg">Pedir prototipo gratis</a>
+            <a href="#oficio" class="btn-link">Ver qué hacemos</a>
           </div>
         </div>
-        <div class="hero-logo fade-up delay-200">
-          <div class="hero-logo-glow"></div>
-          <img src="logo_forjadev.jpg" alt="ForjaDev Logo">
-        </div>
-      </div>
-      <div class="hero-scroll-hint">
-        <span class="mono">scroll</span>
-        <div class="scroll-line"></div>
+        <ul class="hero-ledger reveal delay-3" aria-label="Lo esencial">
+          <li class="hero-ledger-item"><span class="hero-ledger-key mono">≤ 7 días</span><span class="hero-ledger-text">Prototipo navegable</span></li>
+          <li class="hero-ledger-item"><span class="hero-ledger-key mono">$0</span><span class="hero-ledger-text">Compromiso inicial</span></li>
+          <li class="hero-ledger-item"><span class="hero-ledger-key mono">100%</span><span class="hero-ledger-text">El código es tuyo</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- ============================================================
-         PROBLEMA
+         I · OFICIO (ESCENARIO INTERACTIVO)
     ============================================================ -->
-    <section id="problema">
-      <div class="container problema-inner">
-        <div class="code-block fade-up">
-          <div class="code-header">
-            <div class="code-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <span class="code-filename mono">empresa.js</span>
-          </div>
-          <pre class="code-body"><code><span class="c-comment">// Estado actual de tu negocio 🤔</span>
-<span class="c-keyword">const</span> herramientas <span class="c-op">=</span> {
-  gestion:      <span class="c-string">"Excel 2013"</span>,      <span class="c-comment">// 😬</span>
-  comunicacion: <span class="c-string">"WhatsApp grupos"</span>,   <span class="c-comment">// 😬</span>
-  reportes:     <span class="c-keyword">undefined</span>,           <span class="c-comment">// 😬</span>
-  ordenes:      <span class="c-string">"papel y lápiz"</span>,    <span class="c-comment">// 😬</span>
-}
-
-<span class="c-comment">// Después de Forjadev:</span>
-<span class="c-keyword">const</span> herramientas <span class="c-op">=</span> {
-  gestion:      <span class="c-string">"sistema a medida"</span>,  <span class="c-comment">// ✓</span>
-  comunicacion: <span class="c-string">"portal de clientes"</span>, <span class="c-comment">// ✓</span>
-  reportes:     <span class="c-string">"dashboard en vivo"</span>,  <span class="c-comment">// ✓</span>
-  ordenes:      <span class="c-string">"digitalizado"</span>,       <span class="c-comment">// ✓</span>
-}</code></pre>
+    <section id="oficio" class="section" aria-labelledby="oficio-title">
+      <div class="container">
+        <div class="section-bar reveal">
+          <span class="section-num" aria-hidden="true">I</span>
+          <h2 id="oficio-title">Qué forjamos</h2>
         </div>
-        <div class="problema-text fade-up delay-200">
-          <span class="section-tag mono">// el problema</span>
-          <h2>Tu negocio merece herramientas a su medida</h2>
-          <p>Las soluciones genéricas te obligan a adaptar tu negocio a ellas. Nosotros hacemos lo contrario: construimos el sistema que necesitas, con las funciones que usas y nada más.</p>
-          <ul class="check-list">
-            <li>Sin plantillas ni funciones que no vas a usar</li>
-            <li>Sin pagar módulos que nunca vas a tocar</li>
-            <li>Sin adaptar tu proceso al software</li>
-            <li>Sin soporte offshore imposible de contactar</li>
+
+        <div class="craft-stage">
+          <ol class="craft-selector">
+            <li class="craft-item is-active reveal">
+              <button type="button" class="craft-trigger" aria-expanded="true"
+                data-craft="inventario"
+                data-num="I"
+                data-img="assets/oficio-inventario.jpg"
+                data-alt="Lingotes y barras de acero forjado apilados en orden preciso bajo luz de brasa"
+                data-pos="50% 50%"
+                data-replaces="Planillas sueltas y conteo a mano"
+                data-delivers="Stock en tiempo real + alertas de reposición">
+                <span class="craft-num" aria-hidden="true">I</span>
+                <span class="craft-title">Control de inventario y bodega</span>
+                <span class="craft-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="craft-body">
+                <div class="craft-body-inner">
+                  <p class="craft-desc">Stock en tiempo real, alertas antes de quedar sin mercadería e historial claro de cada entrada y salida.</p>
+                  <a href="#cotizar" class="craft-inline-cta" data-select-tipo="inventario">Pedir prototipo de inventario →</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="craft-item reveal">
+              <button type="button" class="craft-trigger" aria-expanded="false"
+                data-craft="cotizaciones"
+                data-num="II"
+                data-img="assets/oficio-cotizaciones.jpg"
+                data-alt="Cuño de acero forjado, pluma técnica y folio oscuro bajo resplandor cálido"
+                data-pos="50% 50%"
+                data-replaces="Presupuestos hechos en Word y seguimientos olvidados"
+                data-delivers="PDF con tu marca + historial de cierres">
+                <span class="craft-num" aria-hidden="true">II</span>
+                <span class="craft-title">Cotizaciones y ventas</span>
+                <span class="craft-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="craft-body">
+                <div class="craft-body-inner">
+                  <p class="craft-desc">Arma presupuestos con tu marca en segundos, envíalos en PDF y sabe exactamente cuáles están por cerrar.</p>
+                  <a href="#cotizar" class="craft-inline-cta" data-select-tipo="cotizaciones">Pedir prototipo de cotizaciones →</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="craft-item reveal">
+              <button type="button" class="craft-trigger" aria-expanded="false"
+                data-craft="portal"
+                data-num="III"
+                data-img="assets/oficio-portal.jpg"
+                data-alt="Portal arquitectónico de hierro negro entreabierto con un haz cálido de luz naranja"
+                data-pos="50% 45%"
+                data-replaces="Mensajes diarios de WhatsApp preguntando por estados"
+                data-delivers="Acceso privado con pedidos, avances y documentos">
+                <span class="craft-num" aria-hidden="true">III</span>
+                <span class="craft-title">Portal para tus clientes</span>
+                <span class="craft-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="craft-body">
+                <div class="craft-body-inner">
+                  <p class="craft-desc">Un espacio privado donde cada cliente revisa el estado de su pedido, sus documentos o avances sin escribirte todo el día.</p>
+                  <a href="#cotizar" class="craft-inline-cta" data-select-tipo="portal">Pedir prototipo de portal →</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="craft-item reveal">
+              <button type="button" class="craft-trigger" aria-expanded="false"
+                data-craft="dashboard"
+                data-num="IV"
+                data-img="assets/oficio-paneles.jpg"
+                data-alt="Instrumentos mecánicos de medición en acero oscuro con reflejo cálido de forja"
+                data-pos="50% 50%"
+                data-replaces="Horas cruzando planillas de Excel cada semana"
+                data-delivers="Ventas, márgenes y métricas clave en una pantalla">
+                <span class="craft-num" aria-hidden="true">IV</span>
+                <span class="craft-title">Paneles y reportes diarios</span>
+                <span class="craft-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="craft-body">
+                <div class="craft-body-inner">
+                  <p class="craft-desc">Ventas, costos y métricas clave de tu negocio en una sola vista clara, actualizada al instante.</p>
+                  <a href="#cotizar" class="craft-inline-cta" data-select-tipo="dashboard">Pedir prototipo de panel →</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="craft-item reveal">
+              <button type="button" class="craft-trigger" aria-expanded="false"
+                data-craft="interno"
+                data-num="V"
+                data-img="assets/craft-tools.jpg"
+                data-alt="Compás de precisión, regla de acero mecanizado y barra de hierro forjado a mano"
+                data-pos="50% 50%"
+                data-replaces="Cuadernos, correos sueltos y tareas repetitivas"
+                data-delivers="Herramienta diseñada alrededor de tu propio flujo">
+                <span class="craft-num" aria-hidden="true">V</span>
+                <span class="craft-title">Un proceso propio de tu rubro</span>
+                <span class="craft-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="craft-body">
+                <div class="craft-body-inner">
+                  <p class="craft-desc">Agenda, órdenes de trabajo, fichas o seguimiento interno: si lo haces todos los días a mano, lo convertimos en sistema.</p>
+                  <a href="#cotizar" class="craft-inline-cta" data-select-tipo="interno">Pedir prototipo a medida →</a>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="craft-preview reveal delay-1" aria-label="Vista del oficio seleccionado">
+            <div class="craft-preview-media">
+              <img id="craft-preview-img" src="assets/oficio-inventario.jpg" alt="Lingotes y barras de acero forjado apilados en orden preciso bajo luz de brasa" width="1200" height="900" loading="lazy">
+              <span id="craft-preview-num" class="craft-watermark" aria-hidden="true">I</span>
+            </div>
+            <div class="craft-spec">
+              <div class="craft-spec-grid">
+                <div class="craft-spec-col">
+                  <span class="craft-spec-label mono">Qué reemplaza</span>
+                  <p id="craft-spec-replaces" class="craft-spec-value">Planillas sueltas y conteo a mano</p>
+                </div>
+                <div class="craft-spec-col">
+                  <span class="craft-spec-label mono">Qué te llevas</span>
+                  <p id="craft-spec-delivers" class="craft-spec-value">Stock en tiempo real + alertas de reposición</p>
+                </div>
+              </div>
+              <div class="craft-spec-foot">
+                <a href="#cotizar" id="craft-cta-btn" class="btn-link" data-select-tipo="inventario">Cotizar este proceso</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LÁMINA
+    ============================================================ -->
+    <section id="lamina" aria-label="Lámina: del oficio manual a la precisión digital">
+      <div class="container">
+        <figure class="plate reveal">
+          <div class="plate-frame">
+            <img src="assets/forge-plate.jpg" alt="Acero forjado a mano unido a acero mecanizado moderno por una línea de brasa" width="1408" height="768" loading="lazy">
+          </div>
+          <figcaption class="plate-caption">
+            <span class="plate-caption-main">Del oficio manual a la precisión digital</span>
+            <span class="plate-caption-meta mono">Tecnología templada para tu negocio</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         II · PROCESO
+    ============================================================ -->
+    <section id="proceso" class="section" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="section-bar reveal">
+          <span class="section-num" aria-hidden="true">II</span>
+          <h2 id="proceso-title">Cómo trabajamos</h2>
+        </div>
+
+        <ol class="forge-steps">
+          <li class="forge-step reveal">
+            <span class="step-label mono">Paso I</span>
+            <h3 class="step-title">Conversación directa</h3>
+            <p class="step-desc">Nos cuentas cómo operas hoy y qué proceso te quita tiempo. Sin tecnicismos ni compromisos.</p>
+          </li>
+          <li class="forge-step forge-step--featured reveal delay-1">
+            <span class="step-label mono">Paso II · Gratis ($0)</span>
+            <h3 class="step-title">Prototipo en ≤&nbsp;7 días</h3>
+            <p class="step-desc">Construimos una versión navegable con tus datos de ejemplo para que la pruebes en tu pantalla antes de gastar un peso.</p>
+          </li>
+          <li class="forge-step reveal delay-2">
+            <span class="step-label mono">Paso III</span>
+            <h3 class="step-title">Tú decides</h3>
+            <p class="step-desc">Si el enfoque te sirve, acordamos por escrito alcance, plazo y valor para desarrollar el sistema final. Si no, no pagas nada.</p>
+          </li>
+        </ol>
+
+        <div class="guarantee-strip reveal">
+          <p class="guarantee-quote">No te pedimos confiar en un PDF: pruebas tu sistema navegando antes de cerrar.</p>
+          <a href="#cotizar" class="btn btn-primary">Quiero mi prototipo gratis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         III · INVERSIÓN (sin montos fijos)
+    ============================================================ -->
+    <section id="inversion" class="section" aria-labelledby="inversion-title">
+      <div class="container">
+        <div class="section-bar reveal">
+          <span class="section-num" aria-hidden="true">III</span>
+          <h2 id="inversion-title">Cómo cobramos</h2>
+        </div>
+
+        <div class="ledger-grid">
+          <article class="ledger-col reveal">
+            <h3 class="ledger-title">Pago único</h3>
+            <p class="ledger-sub">Desarrollo completo a medida</p>
+            <ul class="ledger-list">
+              <li>Desarrollo según alcance acordado</li>
+              <li>Diseño limpio y adaptado a tu negocio</li>
+              <li>Puesta en marcha en producción</li>
+              <li>Capacitación directa de uso</li>
+              <li>El código te pertenece al cerrar el pago</li>
+            </ul>
+          </article>
+
+          <article class="ledger-col ledger-col--featured reveal delay-1">
+            <h3 class="ledger-title">Servicio mensual</h3>
+            <p class="ledger-sub">Operación y respaldo opcional</p>
+            <ul class="ledger-list">
+              <li>Hosting y base de datos gestionados</li>
+              <li>Respaldos automáticos diarios</li>
+              <li>Soporte directo por correo y WhatsApp en horario hábil</li>
+              <li>Ajustes menores continuos</li>
+              <li>Monitoreo de disponibilidad</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="ledger-note mono reveal">El valor exacto depende del alcance y queda cerrado por escrito antes de partir · Boleta o factura en Chile.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         IV · PREGUNTAS
+    ============================================================ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-bar reveal">
+          <span class="section-num" aria-hidden="true">IV</span>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary class="faq-question"><span>¿El prototipo en 7 días de verdad no tiene costo?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>Sí. Lo construimos con datos de ejemplo para que evalúes el enfoque antes de decidir. No genera obligación de compra ni compromiso (revisa nuestros <a href="terminos.html">Términos de servicio</a>).</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-question"><span>¿De quién es el código una vez terminado el proyecto?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>Tuyo. Una vez completado el pago único del desarrollo, el código desarrollado para tu negocio te pertenece.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-question"><span>¿Es obligatorio contratar el servicio mensual?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>No, si cuentas con tu propia infraestructura. Conviene si prefieres despreocuparte de servidores, respaldos diarios y soporte. Si lo contratas, puedes cancelarlo con aviso previo.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-question"><span>¿Cómo cuidan la información que envío al cotizar?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>Usamos tus datos solo para preparar tu propuesta y responderte. El sitio no usa cookies de rastreo y no vendemos ni compartimos tu información con terceros para fines de marketing; el formulario se procesa a través de Formspree (revisa nuestra <a href="privacidad.html">Política de privacidad</a>).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         V · COTIZAR
+    ============================================================ -->
+    <section id="cotizar" class="section" aria-labelledby="cotizar-title">
+      <div class="container contact-grid">
+        <div class="contact-aside reveal">
+          <div class="section-bar">
+            <span class="section-num" aria-hidden="true">V</span>
+            <h2 id="cotizar-title">Cuéntanos qué proceso quieres ordenar</h2>
+          </div>
+          <p class="contact-lead">Escríbenos qué haces hoy a mano o en planillas. Te respondemos en menos de 24 horas hábiles.</p>
+          <ul class="contact-direct">
+            <li>
+              <span class="contact-label mono">Correo</span>
+              <a href="mailto:hola@forjadev.cl">hola@forjadev.cl</a>
+            </li>
+            <li>
+              <span class="contact-label mono">Instagram</span>
+              <a href="https://www.instagram.com/forjadev.cl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ForjaDev, @forjadev.cl (se abre en una pestaña nueva)">@forjadev.cl</a>
+            </li>
           </ul>
+          <img class="contact-seal" src="logo_forjadev.jpg" alt="" width="160" height="160" loading="lazy">
         </div>
-      </div>
-    </section>
 
-    <!-- ============================================================
-         SERVICIOS
-    ============================================================ -->
-    <section id="servicios">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-tag mono">// servicios</span>
-          <h2>¿Qué podemos construirte?</h2>
-          <p class="section-sub">Desde un panel de control simple hasta un sistema completo para tu operación.</p>
-        </div>
-        <div class="services-grid">
-
-          <div class="service-card fade-up">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="12" width="4" height="9" rx="1"/>
-                <rect x="10" y="7" width="4" height="14" rx="1"/>
-                <rect x="17" y="3" width="4" height="18" rx="1"/>
-              </svg>
-            </div>
-            <h3>Dashboard & Reportes</h3>
-            <p>Métricas clave de tu negocio en tiempo real. Ventas, clientes, rendimiento — todo en una pantalla, sin abrir Excel.</p>
-            <span class="service-tag mono">// métricas · ventas · kpis</span>
-          </div>
-
-          <div class="service-card fade-up delay-100">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
-                <path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/>
-                <line x1="12" y1="13" x2="12" y2="17"/>
-                <line x1="10" y1="15" x2="14" y2="15"/>
-              </svg>
-            </div>
-            <h3>Control de Inventario</h3>
-            <p>Alertas automáticas de stock bajo, historial de movimientos y múltiples bodegas. Sin sorpresas de último momento.</p>
-            <span class="service-tag mono">// stock · alertas · bodegas</span>
-          </div>
-
-          <div class="service-card fade-up delay-200">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="7" r="3"/>
-                <path d="M3 21v-2a6 6 0 0112 0v2"/>
-                <path d="M16 11l2 2 4-4" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3>Portal de Clientes</h3>
-            <p>Tus clientes acceden con su cuenta y ven el estado de sus proyectos, facturas y documentos. Sin emails de seguimiento.</p>
-            <span class="service-tag mono">// seguimiento · acceso · docs</span>
-          </div>
-
-          <div class="service-card fade-up delay-100">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="9" y1="13" x2="15" y2="13"/>
-                <line x1="9" y1="17" x2="12" y2="17"/>
-              </svg>
-            </div>
-            <h3>Sistema de Cotizaciones</h3>
-            <p>Genera y envía cotizaciones desde el navegador. Tu proceso de ventas digitalizado, con seguimiento de estado.</p>
-            <span class="service-tag mono">// ventas · pdf · seguimiento</span>
-          </div>
-
-          <div class="service-card fade-up delay-200">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-              </svg>
-            </div>
-            <h3>Herramientas Internas</h3>
-            <p>¿Tienes un proceso específico que ningún software estándar cubre? Lo construimos desde cero, exactamente como lo necesitas.</p>
-            <span class="service-tag mono">// custom · interno · a medida</span>
-          </div>
-
-          <div class="service-card service-card-cta fade-up delay-300">
-            <div class="cta-card-text">
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="12" y1="8" x2="12" y2="16"/>
-                  <line x1="8" y1="12" x2="16" y2="12"/>
-                </svg>
-              </div>
-              <div>
-                <h3>¿Tienes otra idea?</h3>
-                <p>Si puedes describir el problema, probablemente podemos construir la solución. Cuéntanos qué necesitas.</p>
-              </div>
-            </div>
-            <a href="#cotizar" class="btn btn-primary btn-sm cta-card-btn">Conversemos →</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PROCESO
-    ============================================================ -->
-    <section id="proceso">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-tag mono">// cómo funciona</span>
-          <h2>Simple y sin sorpresas</h2>
-        </div>
-        <div class="steps">
-          <div class="step fade-up">
-            <div class="step-number mono">01</div>
-            <div class="step-body">
-              <h3>Cuéntanos tu idea</h3>
-              <p>Conversación inicial sin compromiso. Nos cuentas qué necesitas y cómo funciona tu negocio hoy. Sin propuesta ni presupuesto todavía.</p>
-            </div>
-          </div>
-          <div class="step-connector" aria-hidden="true"></div>
-          <div class="step fade-up delay-200">
-            <div class="step-number mono">02</div>
-            <div class="step-body">
-              <h3>Mockup navegable en ≤7 días</h3>
-              <p>Construimos un prototipo funcional con tus datos de ejemplo. Lo ves en tu pantalla, lo navegas, lo muestras a tu equipo. <strong>Sin costo.</strong></p>
-            </div>
-          </div>
-          <div class="step-connector" aria-hidden="true"></div>
-          <div class="step fade-up delay-400">
-            <div class="step-number mono">03</div>
-            <div class="step-body">
-              <h3>Decides tú</h3>
-              <p>Si el mockup te convence, arrancamos con el desarrollo real. Si no, no pasa nada — ningún compromiso. El código del mockup se convierte en la base del sistema.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         MOCKUP CTA
-    ============================================================ -->
-    <section id="mockup-cta">
-      <div class="container">
-        <div class="mockup-card fade-up">
-          <div class="mockup-card-inner">
-            <div class="mockup-text">
-              <span class="badge accent-badge mono">→ oferta de entrada</span>
-              <h2>Antes de invertir un peso,<br>ves tu sistema funcionando</h2>
-              <p>No te pedimos que confíes en una propuesta en PDF. Te mostramos el sistema navegando, con tus datos de ejemplo, antes de cerrar nada.</p>
-              <a href="#cotizar" class="btn btn-primary">Quiero mi mockup gratis →</a>
-            </div>
-            <div class="mockup-features">
-              <div class="mockup-feature">
-                <span class="feature-icon">✓</span>
-                <span>Prototipo 100% navegable</span>
-              </div>
-              <div class="mockup-feature">
-                <span class="feature-icon">✓</span>
-                <span>Con tus datos de ejemplo</span>
-              </div>
-              <div class="mockup-feature">
-                <span class="feature-icon">✓</span>
-                <span>URL pública para mostrar</span>
-              </div>
-              <div class="mockup-feature">
-                <span class="feature-icon">✓</span>
-                <span>Listo en menos de 7 días</span>
-              </div>
-              <div class="mockup-feature">
-                <span class="feature-icon feature-zero">$0</span>
-                <span>Costo: completamente gratis</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PRECIOS
-    ============================================================ -->
-    <section id="precios">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-tag mono">// inversión</span>
-          <h2>Precios transparentes</h2>
-          <p class="section-sub">Sin sorpresas. El valor final depende de la complejidad, pero siempre lo sabes antes de empezar.</p>
-        </div>
-        <div class="pricing-grid">
-          <div class="pricing-card fade-up">
-            <div class="pricing-type mono">// setup</div>
-            <div class="pricing-amount">Pago <span>único</span></div>
-            <div class="pricing-label">Se paga una sola vez al inicio del proyecto</div>
-            <ul class="pricing-list">
-              <li>Desarrollo completo a medida</li>
-              <li>Diseño profesional incluido</li>
-              <li>Deploy en producción</li>
-              <li>Capacitación básica de uso</li>
-              <li>El código te pertenece</li>
-            </ul>
-          </div>
-          <div class="pricing-card pricing-card-accent fade-up delay-200">
-            <div class="pricing-type mono">// mensualidad</div>
-            <div class="pricing-amount">Servicio <span>mensual</span></div>
-            <div class="pricing-label">Tarifa recurrente según el proyecto</div>
-            <ul class="pricing-list">
-              <li>Hosting y base de datos</li>
-              <li>Backups automáticos diarios</li>
-              <li>Soporte por WhatsApp</li>
-              <li>Actualizaciones menores</li>
-              <li>Monitoreo de uptime 24/7</li>
-            </ul>
-          </div>
-        </div>
-        <p class="pricing-note mono fade-up">// el valor depende del alcance — cotiza sin compromiso</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FORMULARIO DE COTIZACIÓN
-    ============================================================ -->
-    <section id="cotizar">
-      <div class="container">
-        <div class="cotizar-inner">
-          <div class="cotizar-header fade-up">
-            <span class="section-tag mono">// cotizar</span>
-            <h2>Cuéntanos tu proyecto</h2>
-            <p>Te respondemos en menos de 24 horas. Sin spam, sin compromisos.</p>
-          </div>
-
-          <!--
-            FORMULARIO — CONFIGURACIÓN REQUERIDA:
-            1. Ve a https://formspree.io y crea una cuenta gratuita
-            2. Crea un nuevo form y copia el ID (ej: "xpzgkbqr")
-            3. Reemplaza "YOUR_FORM_ID" en la línea de abajo con ese ID
-            Ejemplo: action="https://formspree.io/f/xpzgkbqr"
-          -->
-          <form id="quote-form" class="quote-form fade-up delay-200"
-                action="https://formspree.io/f/xlgywrzy" method="POST">
+        <div class="contact-form-wrap reveal delay-1">
+          <form id="quote-form" class="quote-form" action="https://formspree.io/f/xlgywrzy" method="POST" novalidate>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="nombre">Nombre completo <span class="req">*</span></label>
-                <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+                <label for="nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" autocomplete="name" required aria-describedby="err-nombre">
+                <span class="field-error" id="err-nombre" aria-live="polite"></span>
               </div>
               <div class="form-group">
-                <label for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="juan@tuempresa.cl" required>
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="juan@tunegocio.cl" autocomplete="email" required aria-describedby="err-email">
+                <span class="field-error" id="err-email" aria-live="polite"></span>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="telefono">Teléfono <span class="opt">(opcional)</span></label>
-                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678">
+                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" autocomplete="tel">
               </div>
               <div class="form-group">
                 <label for="empresa">Empresa / Negocio <span class="opt">(opcional)</span></label>
-                <input type="text" id="empresa" name="empresa" placeholder="Tu empresa S.A.">
+                <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu negocio" autocomplete="organization">
               </div>
             </div>
 
             <div class="form-group">
-              <label for="tipo">Tipo de proyecto <span class="req">*</span></label>
-              <select id="tipo" name="tipo" required>
+              <label for="tipo">Tipo de proyecto <span class="req" aria-hidden="true">*</span></label>
+              <select id="tipo" name="tipo" required aria-describedby="err-tipo">
                 <option value="" disabled selected>Selecciona una opción</option>
                 <option value="dashboard">Dashboard y reportes</option>
                 <option value="inventario">Control de inventario</option>
@@ -393,12 +440,14 @@
                 <option value="interno">Herramienta interna</option>
                 <option value="otro">Otro / No estoy seguro</option>
               </select>
+              <span class="field-error" id="err-tipo" aria-live="polite"></span>
             </div>
 
             <div class="form-group">
-              <label for="descripcion">Describe tu proyecto <span class="req">*</span></label>
+              <label for="descripcion">Describe tu proyecto <span class="req" aria-hidden="true">*</span></label>
               <textarea id="descripcion" name="descripcion" rows="5"
-                placeholder="Cuéntanos qué necesitas: ¿qué problema resuelve? ¿quién lo usa? ¿qué usa hoy en su lugar?" required></textarea>
+                placeholder="¿Qué haces hoy a mano o en planillas? ¿Quién lo usa? ¿Qué te gustaría resolver?" required aria-describedby="err-descripcion"></textarea>
+              <span class="field-error" id="err-descripcion" aria-live="polite"></span>
             </div>
 
             <div class="form-group">
@@ -416,16 +465,17 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
-                <span class="btn-text">Enviar solicitud →</span>
-                <span class="btn-loading" hidden>Enviando...</span>
+                <span class="btn-text">Enviar y pedir prototipo</span>
+                <span class="btn-loading" hidden>Enviando…</span>
               </button>
+              <p class="form-note">Tus datos se tratan según nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
             </div>
 
-            <div id="form-success" class="form-message form-success" hidden>
-              ✓ &nbsp;Mensaje recibido. Te respondemos en menos de 24 horas.
+            <div id="form-success" class="form-message form-success" role="status" aria-live="polite" hidden>
+              Mensaje recibido. Te respondemos en menos de 24 horas hábiles.
             </div>
-            <div id="form-error" class="form-message form-error" hidden>
-              ✗ &nbsp;Hubo un error al enviar. Escríbenos directamente a
+            <div id="form-error" class="form-message form-error" role="alert" aria-live="polite" hidden>
+              Hubo un error al enviar. Escríbenos directamente a
               <a href="mailto:hola@forjadev.cl">hola@forjadev.cl</a>
             </div>
 
@@ -437,46 +487,32 @@
   </main>
 
   <!-- ============================================================
-       FOOTER
+       FOOTER · COLOFÓN
   ============================================================ -->
   <footer id="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo_forjadev.jpg" alt="ForjaDev" class="footer-logo">
-        <p class="footer-tagline mono">// Tecnología templada para tu negocio</p>
-        <p class="footer-copy">© 2026 ForjaDev. Todos los derechos reservados.</p>
-      </div>
-      <div class="footer-col">
-        <h4 class="mono">// navegación</h4>
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo funciona</a>
-        <a href="#precios">Precios</a>
-        <a href="#cotizar">Cotizar proyecto</a>
-      </div>
-      <div class="footer-col">
-        <h4 class="mono">// contacto</h4>
+    <div class="container colophon-top">
+      <a href="#hero" class="colophon-brand" aria-label="ForjaDev, ir al inicio">
+        <img class="contact-seal" src="logo_forjadev.jpg" alt="" width="56" height="56" loading="lazy">
+        <span class="brand-name">ForjaDev</span>
+      </a>
+      <nav class="colophon-nav" aria-label="Navegación del pie">
+        <a href="#oficio">Oficio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#inversion">Inversión</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#cotizar">Contacto</a>
+      </nav>
+      <div class="colophon-contact">
         <a href="mailto:hola@forjadev.cl">hola@forjadev.cl</a>
-        <a href="https://forjadev.cl">forjadev.cl</a>
-        <div class="social-links">
-          <a href="https://www.instagram.com/forjadev.cl/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-            </svg>
-            @forjadev.cl
-          </a>
-        </div>
+        <a href="https://www.instagram.com/forjadev.cl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ForjaDev, @forjadev.cl (se abre en una pestaña nueva)">@forjadev.cl</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span class="mono">Forjado con código en Chile 🇨🇱</span>
-        <div class="footer-legal">
-          <a href="privacidad.html">Política de privacidad</a>
-          <a href="terminos.html">Términos de servicio</a>
-        </div>
-      </div>
+    <div class="container colophon-base">
+      <p class="colophon-copy mono">© <span id="footer-year">2026</span> ForjaDev · Forjado en Chile</p>
+      <nav class="colophon-legal" aria-label="Legal">
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+      </nav>
     </div>
   </footer>
 
